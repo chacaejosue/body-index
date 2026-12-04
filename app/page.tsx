@@ -128,20 +128,14 @@ export default function Home() {
         <Header theme={theme} onToggleTheme={toggleTheme} />
 
         <main className="w-full max-w-5xl mx-auto px-3.5 sm:px-6 py-6 sm:py-8 space-y-6">
-          {/* Subtitle / Context line */}
-          <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-900 pb-4">
-            <div>
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
-                Calculadora Metabólica &amp; Composición
-              </h1>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                Estimaciones de IMC, TMB, GET y macronutrientes basadas en consensos OMS, Oxford e ISSN.
-              </p>
-            </div>
-            <div className="hidden sm:flex items-center gap-2 text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full border border-emerald-500/20" title="Cálculos ejecutados por el núcleo de Python 3.11 (src/core/ y FastAPI)">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Motor Python 3.11 en tiempo real</span>
-            </div>
+          {/* Cabecera minimalista */}
+          <div className="pb-1">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
+              Calculadora Metabólica
+            </h1>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+              Calorías diarias, macronutrientes e IMC en tiempo real.
+            </p>
           </div>
 
           {/* Grilla Principal */}
@@ -152,7 +146,7 @@ export default function Home() {
             </div>
 
             {/* Columna Derecha: Métricas y Resultados */}
-            <div className="lg:col-span-7">
+            <div id="resultados" className="lg:col-span-7 scroll-mt-16">
               <MetricsDisplay report={report} />
             </div>
           </div>
@@ -162,11 +156,11 @@ export default function Home() {
             <button
               type="button"
               onClick={() => setShowReferences(!showReferences)}
-              className="flex items-center justify-between w-full p-4 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors shadow-sm"
+              className="flex items-center justify-between w-full px-4 py-3 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors"
             >
               <div className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-amber-500" />
-                <span className="font-semibold">Fundamentos Científicos y Literatura de Respaldo (E-E-A-T)</span>
+                <BookOpen className="w-3.5 h-3.5 text-amber-500" />
+                <span>Metodología y referencias científicas</span>
               </div>
               <ChevronDown
                 className={`w-4 h-4 text-zinc-400 transition-transform duration-300 ease-out ${
@@ -231,8 +225,44 @@ export default function Home() {
         </main>
       </div>
 
+      {/* Barra resumen fija en móvil (< lg) para retroalimentación en vivo */}
+      <div className="lg:hidden fixed bottom-3 inset-x-3 z-30 no-print pointer-events-none">
+        <button
+          type="button"
+          onClick={() => {
+            document.getElementById("resultados")?.scrollIntoView({ behavior: "smooth" });
+          }}
+          className="pointer-events-auto w-full max-w-md mx-auto flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border border-zinc-200 dark:border-zinc-800 shadow-lg shadow-zinc-900/10 dark:shadow-black/40 text-left active:scale-[0.99] transition-transform"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-baseline gap-1">
+              <span className="text-[10px] font-mono uppercase text-zinc-400 dark:text-zinc-500">Meta</span>
+              <span className="text-sm font-mono font-bold text-amber-600 dark:text-amber-300 num-tabular">
+                {report.get.calorias_objetivo_kcal.toFixed(0)}
+              </span>
+              <span className="text-[10px] text-zinc-400 dark:text-zinc-500">kcal</span>
+            </div>
+            <span className="h-3.5 w-px bg-zinc-200 dark:bg-zinc-800" />
+            <div className="flex items-center gap-1.5">
+              <span
+                className="w-1.5 h-1.5 rounded-full shrink-0"
+                style={{ backgroundColor: report.imc.color_semaforo }}
+              />
+              <span className="text-[10px] font-mono uppercase text-zinc-400 dark:text-zinc-500">IMC</span>
+              <span className="text-sm font-mono font-semibold text-zinc-900 dark:text-zinc-100 num-tabular">
+                {report.imc.imc_estandar.toFixed(1)}
+              </span>
+            </div>
+          </div>
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 shrink-0">
+            Ver resultados
+            <ChevronDown className="w-3.5 h-3.5" />
+          </span>
+        </button>
+      </div>
+
       {/* Footer minimalista */}
-      <footer className="border-t border-zinc-200 dark:border-zinc-900 py-6 text-center text-xs text-zinc-500 dark:text-zinc-600">
+      <footer className="border-t border-zinc-200 dark:border-zinc-900 pt-6 pb-20 lg:pb-6 text-center text-xs text-zinc-500 dark:text-zinc-600">
         <div className="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>BodyIndex • Licencia MIT • Privacidad Local Garantizada</span>
           <span className="text-[11px] text-zinc-500">

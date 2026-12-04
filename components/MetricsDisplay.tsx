@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { CalculationReport } from "@/lib/types";
 import { downloadReportImage, printReportDocument } from "@/lib/exportReport";
-import { Download, Printer, Check, Flame, Target, Share2, Sparkles } from "lucide-react";
+import { Download, Printer, Check, Flame, Target, Share2, Sparkles, ChevronDown } from "lucide-react";
 import { MetricsExplainer } from "@/components/MetricsExplainer";
 import { ResultsReaderModal } from "@/components/ResultsReaderModal";
 
@@ -18,6 +18,7 @@ export function MetricsDisplay({ report }: Props) {
   const [printing, setPrinting] = useState(false);
   const [copied, setCopied] = useState(false);
   const [showReader, setShowReader] = useState(false);
+  const [showDetails, setShowDetails] = useState(false);
 
   const handleShare = async () => {
     try {
@@ -120,28 +121,28 @@ export function MetricsDisplay({ report }: Props) {
 
   return (
     <div className="space-y-4">
-      {/* Barra de Acciones / Exportación */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
-        <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-mono">
-          Resultados Calculados
-        </span>
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          {/* Compartir enlace */}
+      {/* Cabecera discreta con título y acciones ligeras */}
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500 font-semibold">
+          Resultados
+        </h2>
+
+        <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={handleShare}
-            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 text-xs font-medium transition-colors bg-white dark:bg-zinc-900/50 shadow-sm"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-700 text-[11px] font-medium transition-colors bg-white/80 dark:bg-zinc-900/60 active:scale-95"
             title="Copiar enlace con tus datos"
           >
             {copied ? (
               <>
-                <Check className="w-3.5 h-3.5 text-emerald-500" />
-                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">¡Copiado!</span>
+                <Check className="w-3 h-3 text-emerald-500" />
+                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Copiado</span>
               </>
             ) : (
               <>
-                <Share2 className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Compartir</span>
+                <Share2 className="w-3 h-3" />
+                <span>Compartir</span>
               </>
             )}
           </button>
@@ -150,48 +151,47 @@ export function MetricsDisplay({ report }: Props) {
             type="button"
             onClick={handlePrint}
             disabled={printing}
-            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 text-xs font-medium transition-colors bg-white dark:bg-zinc-900/50 shadow-sm active:scale-95 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-700 text-[11px] font-medium transition-colors bg-white/80 dark:bg-zinc-900/60 active:scale-95 disabled:opacity-50"
             title="Imprimir o guardar como PDF en formato A4 exacto"
           >
-            <Printer className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">{printing ? "Generando..." : "Imprimir / PDF"}</span>
+            <Printer className="w-3 h-3" />
+            <span>{printing ? "PDF..." : "PDF"}</span>
           </button>
 
           <button
             type="button"
             onClick={handleDownload}
             disabled={downloading}
-            className="flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg bg-zinc-900 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-white text-white dark:text-zinc-950 text-xs font-semibold transition-all shadow-sm active:scale-95 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-700 text-[11px] font-medium transition-colors bg-white/80 dark:bg-zinc-900/60 active:scale-95 disabled:opacity-50"
             title="Descargar informe de estimación en alta resolución (PNG)"
           >
             {downloaded ? (
               <>
-                <Check className="w-3.5 h-3.5 text-emerald-400 dark:text-emerald-600" />
-                <span>¡Descargado!</span>
+                <Check className="w-3 h-3 text-emerald-500" />
+                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Listo</span>
               </>
             ) : downloading ? (
-              <span>Generando...</span>
+              <span>PNG...</span>
             ) : (
               <>
-                <Download className="w-3.5 h-3.5 shrink-0" />
-                <span className="hidden sm:inline">Descargar Informe (PNG)</span>
-                <span className="sm:hidden">Descargar</span>
+                <Download className="w-3 h-3 shrink-0" />
+                <span>PNG</span>
               </>
             )}
           </button>
         </div>
       </div>
 
-      {/* Resumen Principal de 3 Métricas Clave */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      {/* Resumen Principal de 3 Métricas Clave (en móvil: Meta ancho completo arriba, IMC + TMB lado a lado debajo) */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         {/* IMC */}
-        <div className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 rounded-xl p-3.5 sm:p-4 flex flex-col justify-between shadow-sm overflow-hidden">
-          <div className="flex items-center justify-between gap-1.5 min-w-0">
+        <div className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 rounded-xl p-3 sm:p-4 flex flex-col justify-between shadow-sm overflow-hidden">
+          <div className="flex items-center justify-between gap-1 min-w-0">
             <span className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500 uppercase tracking-wider shrink-0">
               IMC
             </span>
             <span
-              className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold border shrink-0 whitespace-nowrap"
+              className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] font-semibold border shrink-0 whitespace-nowrap max-w-[110px] sm:max-w-none truncate"
               style={{
                 backgroundColor: `${imc.color_semaforo}15`,
                 borderColor: `${imc.color_semaforo}35`,
@@ -202,50 +202,50 @@ export function MetricsDisplay({ report }: Props) {
                 className="w-1.5 h-1.5 rounded-full shrink-0"
                 style={{ backgroundColor: imc.color_semaforo }}
               />
-              <span>{etiquetaIMC}</span>
+              <span className="truncate">{etiquetaIMC}</span>
             </span>
           </div>
 
-          <div className="my-3">
-            <span className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 font-mono num-tabular">
+          <div className="my-2.5 sm:my-3">
+            <span className="text-2xl sm:text-4xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 font-mono num-tabular">
               {imc.imc_estandar.toFixed(1)}
             </span>
-            <span className="text-xs text-zinc-400 dark:text-zinc-500 ml-1.5">kg/m²</span>
+            <span className="text-[11px] sm:text-xs text-zinc-400 dark:text-zinc-500 ml-1">kg/m²</span>
           </div>
 
-          <div className="text-[11px] text-zinc-500 flex justify-between border-t border-zinc-100 dark:border-zinc-900 pt-2 font-mono">
-            <span>normopeso</span>
-            <span className="text-zinc-700 dark:text-zinc-300">{imc.peso_minimo_saludable_kg} - {imc.peso_maximo_saludable_kg}kg</span>
+          <div className="text-[10px] sm:text-[11px] text-zinc-500 flex justify-between gap-1 border-t border-zinc-100 dark:border-zinc-900 pt-2 font-mono">
+            <span className="truncate">normopeso</span>
+            <span className="text-zinc-700 dark:text-zinc-300 shrink-0">{imc.peso_minimo_saludable_kg}-{imc.peso_maximo_saludable_kg}kg</span>
           </div>
         </div>
 
         {/* TMB (Basal) */}
-        <div className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 rounded-xl p-3.5 sm:p-4 flex flex-col justify-between shadow-sm overflow-hidden">
-          <div className="flex items-center justify-between gap-1.5 min-w-0">
+        <div className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 rounded-xl p-3 sm:p-4 flex flex-col justify-between shadow-sm overflow-hidden">
+          <div className="flex items-center justify-between gap-1 min-w-0">
             <span className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500 uppercase tracking-wider shrink-0">
               TMB
             </span>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/25 shrink-0 whitespace-nowrap font-sans">
+            <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/25 shrink-0 whitespace-nowrap font-sans max-w-[110px] sm:max-w-none">
               <Flame className="w-3 h-3 text-amber-500 shrink-0" />
-              <span>{infoMetodo.label}</span>
+              <span className="truncate">{infoMetodo.label}</span>
             </span>
           </div>
 
-          <div className="my-3">
-            <span className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 font-mono num-tabular">
+          <div className="my-2.5 sm:my-3">
+            <span className="text-2xl sm:text-4xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 font-mono num-tabular">
               {tmb.tmb_kcal.toFixed(0)}
             </span>
-            <span className="text-xs text-zinc-400 dark:text-zinc-500 ml-1.5">kcal / día</span>
+            <span className="text-[11px] sm:text-xs text-zinc-400 dark:text-zinc-500 ml-1">kcal/d</span>
           </div>
 
-          <div className="text-[11px] text-zinc-500 flex justify-between items-center border-t border-zinc-100 dark:border-zinc-900 pt-2 font-mono">
-            <span>reposo</span>
+          <div className="text-[10px] sm:text-[11px] text-zinc-500 flex justify-between items-center gap-1 border-t border-zinc-100 dark:border-zinc-900 pt-2 font-mono">
+            <span className="shrink-0">reposo</span>
             <span className="text-zinc-700 dark:text-zinc-300 font-sans font-medium truncate ml-1">{tmb.masa_magra_kg ? `Masa magra ${tmb.masa_magra_kg}kg` : infoMetodo.desc}</span>
           </div>
         </div>
 
         {/* Meta Calórica Diaria */}
-        <div className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 rounded-xl p-3.5 sm:p-4 flex flex-col justify-between shadow-sm overflow-hidden">
+        <div className="order-first sm:order-last col-span-2 sm:col-span-1 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 rounded-xl p-3.5 sm:p-4 flex flex-col justify-between shadow-sm overflow-hidden">
           <div className="flex items-center justify-between gap-1.5 min-w-0">
             <span className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500 uppercase tracking-wider shrink-0">
               Meta
@@ -258,7 +258,7 @@ export function MetricsDisplay({ report }: Props) {
             </span>
           </div>
 
-          <div className="my-3">
+          <div className="my-2.5 sm:my-3">
             <span className="text-3xl sm:text-4xl font-semibold tracking-tight text-amber-600 dark:text-amber-200 font-mono num-tabular">
               {get.calorias_objetivo_kcal.toFixed(0)}
             </span>
@@ -299,100 +299,110 @@ export function MetricsDisplay({ report }: Props) {
       </div>
 
       {/* Barra de Distribución y Macronutrientes */}
-      <div className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 rounded-xl p-4 sm:p-5 space-y-4 shadow-sm">
+      <div className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 rounded-xl p-4 sm:p-5 space-y-3.5 shadow-sm">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-mono">
-            Reparto de Macronutrientes
+          <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+            Macronutrientes diarios
           </span>
-          <span className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500">ISSN Guidelines</span>
+          <span className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500">
+            {pctProt.toFixed(0)}% P · {pctGrasa.toFixed(0)}% G · {pctCarbs.toFixed(0)}% C
+          </span>
         </div>
 
         {/* Barra ultra delgada */}
-        <div className="space-y-1.5">
-          <div className="h-2 w-full bg-zinc-100 dark:bg-zinc-900 rounded-full overflow-hidden flex gap-0.5">
-            <div className="h-full bg-zinc-700 dark:bg-zinc-300 rounded-l-full transition-all duration-200" style={{ width: `${pctProt}%` }} />
-            <div className="h-full bg-amber-500 dark:bg-amber-400 transition-all duration-200" style={{ width: `${pctGrasa}%` }} />
-            <div className="h-full bg-zinc-400 dark:bg-zinc-600 rounded-r-full transition-all duration-200" style={{ width: `${pctCarbs}%` }} />
-          </div>
-          <div className="flex justify-between text-[10px] font-mono text-zinc-500 pt-0.5">
-            <span>P {pctProt.toFixed(0)}%</span>
-            <span>G {pctGrasa.toFixed(0)}%</span>
-            <span>C {pctCarbs.toFixed(0)}%</span>
-          </div>
+        <div className="h-1.5 w-full bg-zinc-100 dark:bg-zinc-900 rounded-full overflow-hidden flex gap-0.5">
+          <div className="h-full bg-zinc-700 dark:bg-zinc-300 rounded-l-full transition-all duration-200" style={{ width: `${pctProt}%` }} />
+          <div className="h-full bg-amber-500 dark:bg-amber-400 transition-all duration-200" style={{ width: `${pctGrasa}%` }} />
+          <div className="h-full bg-zinc-400 dark:bg-zinc-600 rounded-r-full transition-all duration-200" style={{ width: `${pctCarbs}%` }} />
         </div>
 
         {/* Valores numéricos */}
-        <div className="grid grid-cols-3 gap-2 pt-1">
-          <div className="border border-zinc-100 dark:border-zinc-900 p-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-900/40">
-            <div className="flex items-baseline justify-between mb-0.5">
-              <span className="text-[11px] text-zinc-500 dark:text-zinc-400">Proteínas</span>
-              <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+          <div className="border border-zinc-100 dark:border-zinc-900 p-2 sm:p-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-900/40 min-w-0">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-1 mb-0.5">
+              <span className="text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400">Proteínas</span>
+              <span className="text-[9px] sm:text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
                 {(get.macronutrientes.proteinas_g / report.perfil.peso_kg).toFixed(1)} g/kg
               </span>
             </div>
-            <span className="text-lg font-mono font-semibold text-zinc-900 dark:text-zinc-100 num-tabular">
+            <span className="text-base sm:text-lg font-mono font-semibold text-zinc-900 dark:text-zinc-100 num-tabular">
               {get.macronutrientes.proteinas_g.toFixed(0)}g
             </span>
-            <span className="text-[10px] text-zinc-400 dark:text-zinc-500 block font-mono">
-              {get.macronutrientes.proteinas_kcal.toFixed(0)} kcal
-            </span>
           </div>
 
-          <div className="border border-zinc-100 dark:border-zinc-900 p-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-900/40">
-            <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block mb-0.5">Grasas</span>
-            <span className="text-lg font-mono font-semibold text-amber-600 dark:text-amber-300 num-tabular">
+          <div className="border border-zinc-100 dark:border-zinc-900 p-2 sm:p-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-900/40 min-w-0">
+            <span className="text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400 block mb-0.5">Grasas</span>
+            <span className="text-base sm:text-lg font-mono font-semibold text-amber-600 dark:text-amber-300 num-tabular">
               {get.macronutrientes.grasas_g.toFixed(0)}g
             </span>
-            <span className="text-[10px] text-zinc-400 dark:text-zinc-500 block font-mono">
-              {get.macronutrientes.grasas_kcal.toFixed(0)} kcal
-            </span>
           </div>
 
-          <div className="border border-zinc-100 dark:border-zinc-900 p-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-900/40">
-            <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block mb-0.5">Carbohidratos</span>
-            <span className="text-lg font-mono font-semibold text-zinc-700 dark:text-zinc-300 num-tabular">
-              {get.macronutrientes.carbohidratos_g.toFixed(0)}g
+          <div className="border border-zinc-100 dark:border-zinc-900 p-2 sm:p-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-900/40 min-w-0">
+            <span className="text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400 block mb-0.5 truncate">
+              <span className="sm:hidden">Carbs</span>
+              <span className="hidden sm:inline">Carbohidratos</span>
             </span>
-            <span className="text-[10px] text-zinc-400 dark:text-zinc-500 block font-mono">
-              {get.macronutrientes.carbohidratos_kcal.toFixed(0)} kcal
+            <span className="text-base sm:text-lg font-mono font-semibold text-zinc-700 dark:text-zinc-300 num-tabular">
+              {get.macronutrientes.carbohidratos_g.toFixed(0)}g
             </span>
           </div>
         </div>
       </div>
 
-      {/* Desglose metabólico secundario con tarjetas estructuradas y simétricas */}
-      <div className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 rounded-xl p-4 shadow-sm">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div className="border border-zinc-100 dark:border-zinc-900 p-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-900/40 flex flex-col justify-between">
-            <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block mb-1">Nuevo IMC</span>
-            <span className="text-base font-mono font-semibold text-zinc-900 dark:text-zinc-100 num-tabular">
-              {imc.nuevo_imc_trefethen.toFixed(1)}
-            </span>
-            <span className="text-[10px] text-zinc-400 dark:text-zinc-500 block font-sans mt-0.5">Ajuste Oxford 3D</span>
-          </div>
+      {/* Desglose metabólico secundario (colapsable por defecto) */}
+      <div className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 rounded-xl overflow-hidden shadow-sm">
+        <button
+          type="button"
+          onClick={() => setShowDetails(!showDetails)}
+          className="w-full flex items-center justify-between px-4 py-3 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors"
+        >
+          <span>Desglose metabólico detallado</span>
+          <ChevronDown
+            className={`w-4 h-4 text-zinc-400 transition-transform duration-300 ease-out ${
+              showDetails ? "rotate-180 text-amber-500" : ""
+            }`}
+          />
+        </button>
 
-          <div className="border border-zinc-100 dark:border-zinc-900 p-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-900/40 flex flex-col justify-between">
-            <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block mb-1">Efecto TEF</span>
-            <span className="text-base font-mono font-semibold text-zinc-900 dark:text-zinc-100 num-tabular">
-              ~{get.tef_estimado_kcal.toFixed(0)} <span className="text-[10px] font-normal text-zinc-400 font-sans">kcal</span>
-            </span>
-            <span className="text-[10px] text-zinc-400 dark:text-zinc-500 block font-sans mt-0.5">Digestión (~10%)</span>
-          </div>
+        <div
+          className={`grid transition-all duration-300 ease-in-out ${
+            showDetails ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+          }`}
+        >
+          <div className="min-h-0 overflow-hidden">
+            <div className="px-4 pb-4 pt-1 grid grid-cols-2 sm:grid-cols-4 gap-2.5 border-t border-zinc-100 dark:border-zinc-900">
+              <div className="border border-zinc-100 dark:border-zinc-900 p-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-900/40 flex flex-col justify-between">
+                <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block mb-1">Nuevo IMC</span>
+                <span className="text-base font-mono font-semibold text-zinc-900 dark:text-zinc-100 num-tabular">
+                  {imc.nuevo_imc_trefethen.toFixed(1)}
+                </span>
+                <span className="text-[10px] text-zinc-400 dark:text-zinc-500 block font-sans mt-0.5">Ajuste Oxford 3D</span>
+              </div>
 
-          <div className="border border-zinc-100 dark:border-zinc-900 p-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-900/40 flex flex-col justify-between">
-            <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block mb-1">Gasto Actividad</span>
-            <span className="text-base font-mono font-semibold text-zinc-900 dark:text-zinc-100 num-tabular">
-              ~{get.gasto_actividad_kcal.toFixed(0)} <span className="text-[10px] font-normal text-zinc-400 font-sans">kcal</span>
-            </span>
-            <span className="text-[10px] text-zinc-400 dark:text-zinc-500 block font-sans mt-0.5">EAT + NEAT diario</span>
-          </div>
+              <div className="border border-zinc-100 dark:border-zinc-900 p-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-900/40 flex flex-col justify-between">
+                <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block mb-1">Efecto TEF</span>
+                <span className="text-base font-mono font-semibold text-zinc-900 dark:text-zinc-100 num-tabular">
+                  ~{get.tef_estimado_kcal.toFixed(0)} <span className="text-[10px] font-normal text-zinc-400 font-sans">kcal</span>
+                </span>
+                <span className="text-[10px] text-zinc-400 dark:text-zinc-500 block font-sans mt-0.5">Digestión (~10%)</span>
+              </div>
 
-          <div className="border border-zinc-100 dark:border-zinc-900 p-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-900/40 flex flex-col justify-between">
-            <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block mb-1">Grasa Relativa</span>
-            <span className="text-base font-mono font-semibold text-zinc-900 dark:text-zinc-100 num-tabular">
-              {imc.rfm_grasa_estimada ? `${imc.rfm_grasa_estimada}%` : "—"}
-            </span>
-            <span className="text-[10px] text-zinc-400 dark:text-zinc-500 block font-sans mt-0.5">Cintura / Estatura</span>
+              <div className="border border-zinc-100 dark:border-zinc-900 p-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-900/40 flex flex-col justify-between">
+                <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block mb-1">Gasto Actividad</span>
+                <span className="text-base font-mono font-semibold text-zinc-900 dark:text-zinc-100 num-tabular">
+                  ~{get.gasto_actividad_kcal.toFixed(0)} <span className="text-[10px] font-normal text-zinc-400 font-sans">kcal</span>
+                </span>
+                <span className="text-[10px] text-zinc-400 dark:text-zinc-500 block font-sans mt-0.5">EAT + NEAT diario</span>
+              </div>
+
+              <div className="border border-zinc-100 dark:border-zinc-900 p-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-900/40 flex flex-col justify-between">
+                <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block mb-1">Grasa Relativa</span>
+                <span className="text-base font-mono font-semibold text-zinc-900 dark:text-zinc-100 num-tabular">
+                  {imc.rfm_grasa_estimada ? `${imc.rfm_grasa_estimada}%` : "—"}
+                </span>
+                <span className="text-[10px] text-zinc-400 dark:text-zinc-500 block font-sans mt-0.5">Cintura / Estatura</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
