@@ -150,12 +150,12 @@ export function CalculatorForm({ profile, onChange }: Props) {
     { key: "muy_fuerte", label: "Atleta", pal: "1.9" },
   ];
 
-  const objetivos: { key: ObjetivoCalorico; label: string; delta: string }[] = [
-    { key: "deficit_agresivo", label: "Déficit -25%", delta: "-25%" },
-    { key: "deficit_moderado", label: "Déficit -15%", delta: "-15%" },
-    { key: "mantenimiento", label: "Mantenimiento", delta: "0%" },
-    { key: "superavit_ligero", label: "Superávit +10%", delta: "+10%" },
-    { key: "superavit_volumen", label: "Volumen +15%", delta: "+15%" },
+  const objetivos: { key: ObjetivoCalorico; label: string; short: string; delta: string }[] = [
+    { key: "deficit_agresivo", label: "Déficit -25%", short: "Fuerte", delta: "-25%" },
+    { key: "deficit_moderado", label: "Déficit -15%", short: "Déficit", delta: "-15%" },
+    { key: "mantenimiento", label: "Mantenimiento", short: "Mantener", delta: "0%" },
+    { key: "superavit_ligero", label: "Superávit +10%", short: "Ligero", delta: "+10%" },
+    { key: "superavit_volumen", label: "Volumen +15%", short: "Volumen", delta: "+15%" },
   ];
 
   const guiaActividad: Record<NivelActividad, { titulo: string; desc: string }> = {
@@ -205,14 +205,7 @@ export function CalculatorForm({ profile, onChange }: Props) {
   };
 
   return (
-    <div className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 rounded-xl p-4 sm:p-5 space-y-5 sm:space-y-6 shadow-sm">
-      <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-900 pb-3">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-mono">
-          Entrada de Datos
-        </h2>
-        <span className="text-[11px] font-mono text-zinc-400 dark:text-zinc-600">métrico / si</span>
-      </div>
-
+    <div className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 rounded-xl p-4 sm:p-5 space-y-5 shadow-sm">
       {/* Sexo Biológico - Segmented Switch */}
       <div className="space-y-1.5">
         <label className="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">Sexo Biológico</label>
@@ -243,7 +236,7 @@ export function CalculatorForm({ profile, onChange }: Props) {
       </div>
 
       {/* Sliders e Inputs con Stepper Numérico: Edad, Peso, Estatura */}
-      <div className="space-y-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-1 gap-4">
         {/* Edad */}
         <div className="space-y-1.5">
           <div className="flex justify-between items-center text-xs">
@@ -252,7 +245,7 @@ export function CalculatorForm({ profile, onChange }: Props) {
               <button
                 type="button"
                 onClick={() => update("edad", Math.max(14, profile.edad - 1))}
-                className="w-5 h-5 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors text-xs font-bold select-none"
+                className="w-9 h-9 sm:w-7 sm:h-7 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors text-sm sm:text-xs font-bold select-none"
                 title="Restar 1 año"
               >
                 −
@@ -268,7 +261,7 @@ export function CalculatorForm({ profile, onChange }: Props) {
               <button
                 type="button"
                 onClick={() => update("edad", Math.min(95, profile.edad + 1))}
-                className="w-5 h-5 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors text-xs font-bold select-none"
+                className="w-9 h-9 sm:w-7 sm:h-7 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors text-sm sm:text-xs font-bold select-none"
                 title="Sumar 1 año"
               >
                 +
@@ -294,7 +287,7 @@ export function CalculatorForm({ profile, onChange }: Props) {
               <button
                 type="button"
                 onClick={() => update("peso_kg", Math.max(30, Number((profile.peso_kg - 1).toFixed(1))))}
-                className="w-5 h-5 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors text-xs font-bold select-none"
+                className="w-9 h-9 sm:w-7 sm:h-7 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors text-sm sm:text-xs font-bold select-none"
                 title="Restar 1 kg"
               >
                 −
@@ -311,7 +304,7 @@ export function CalculatorForm({ profile, onChange }: Props) {
               <button
                 type="button"
                 onClick={() => update("peso_kg", Math.min(250, Number((profile.peso_kg + 1).toFixed(1))))}
-                className="w-5 h-5 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors text-xs font-bold select-none"
+                className="w-9 h-9 sm:w-7 sm:h-7 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors text-sm sm:text-xs font-bold select-none"
                 title="Sumar 1 kg"
               >
                 +
@@ -337,7 +330,7 @@ export function CalculatorForm({ profile, onChange }: Props) {
               <button
                 type="button"
                 onClick={() => update("estatura_m", Math.max(1.3, Number((profile.estatura_m - 0.01).toFixed(2))))}
-                className="w-5 h-5 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors text-xs font-bold select-none"
+                className="w-9 h-9 sm:w-7 sm:h-7 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors text-sm sm:text-xs font-bold select-none"
                 title="Restar 1 cm"
               >
                 −
@@ -353,7 +346,7 @@ export function CalculatorForm({ profile, onChange }: Props) {
               <button
                 type="button"
                 onClick={() => update("estatura_m", Math.min(2.3, Number((profile.estatura_m + 0.01).toFixed(2))))}
-                className="w-5 h-5 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors text-xs font-bold select-none"
+                className="w-9 h-9 sm:w-7 sm:h-7 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors text-sm sm:text-xs font-bold select-none"
                 title="Sumar 1 cm"
               >
                 +
@@ -372,66 +365,59 @@ export function CalculatorForm({ profile, onChange }: Props) {
         </div>
       </div>
 
-      {/* Nivel de Actividad */}
-      <div className="space-y-2 pt-1">
-        <div className="flex justify-between items-baseline text-xs">
-          <label className="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">Actividad Física Semanal</label>
-          <span className="text-[10px] text-zinc-400 dark:text-zinc-500">Frecuencia deportiva</span>
+      {/* Nivel de Actividad y Objetivo Calórico (2 cols en tablet md) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-4 pt-1">
+        {/* Nivel de Actividad */}
+        <div className="space-y-1.5">
+          <label className="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium block">Actividad Física</label>
+          <div className="flex flex-wrap sm:grid sm:grid-cols-5 gap-1 bg-zinc-100 dark:bg-zinc-900/90 p-1 rounded-lg border border-zinc-200 dark:border-zinc-800/60">
+            {nivelesActividad.map((n) => (
+              <button
+                key={n.key}
+                type="button"
+                onClick={() => update("nivel_actividad", n.key)}
+                className={`flex-1 basis-[calc(33.333%-4px)] sm:basis-auto py-2 sm:py-1.5 px-1.5 rounded-md text-[11px] text-center transition-all duration-150 whitespace-nowrap ${
+                  profile.nivel_actividad === n.key
+                    ? "bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-100 font-semibold shadow-sm"
+                    : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+                }`}
+                title={`Factor de Actividad: ${n.pal}`}
+              >
+                {n.label}
+              </button>
+            ))}
+          </div>
+          <p className="text-[11px] text-zinc-500 dark:text-zinc-400 px-0.5 leading-snug">
+            {guiaActividad[profile.nivel_actividad].desc}
+          </p>
         </div>
-        <div className="grid grid-cols-5 gap-1 bg-zinc-100 dark:bg-zinc-900/90 p-1 rounded-lg border border-zinc-200 dark:border-zinc-800/60">
-          {nivelesActividad.map((n) => (
-            <button
-              key={n.key}
-              type="button"
-              onClick={() => update("nivel_actividad", n.key)}
-              className={`py-1.5 px-1 rounded-md text-[11px] text-center transition-all duration-150 ${
-                profile.nivel_actividad === n.key
-                  ? "bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-100 font-semibold shadow-sm"
-                  : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
-              }`}
-              title={`Factor de Actividad: ${n.pal}`}
-            >
-              {n.label}
-            </button>
-          ))}
-        </div>
-        {/* Guía dinámica contextual */}
-        <div className="text-[11px] text-zinc-600 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-900/60 p-2.5 rounded-lg border border-zinc-200/60 dark:border-zinc-800/60 leading-snug">
-          <span className="font-semibold text-zinc-900 dark:text-zinc-200">
-            {guiaActividad[profile.nivel_actividad].titulo}:
-          </span>{" "}
-          <span>{guiaActividad[profile.nivel_actividad].desc}</span>
-        </div>
-      </div>
 
-      {/* Objetivo */}
-      <div className="space-y-2">
-        <div className="flex justify-between items-baseline text-xs">
-          <label className="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">Objetivo Calórico</label>
-          <span className="text-[10px] text-zinc-400 dark:text-zinc-500">Ajuste energético</span>
-        </div>
-        <div className="grid grid-cols-5 gap-1 bg-zinc-100 dark:bg-zinc-900/90 p-1 rounded-lg border border-zinc-200 dark:border-zinc-800/60">
-          {objetivos.map((o) => (
-            <button
-              key={o.key}
-              type="button"
-              onClick={() => update("objetivo", o.key)}
-              className={`py-1.5 px-1 rounded-md text-[11px] text-center font-mono transition-all duration-150 ${
-                profile.objetivo === o.key
-                  ? "bg-white dark:bg-zinc-800 text-amber-600 dark:text-amber-300 font-semibold shadow-sm"
-                  : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
-              }`}
-            >
-              {o.delta}
-            </button>
-          ))}
-        </div>
-        {/* Guía dinámica de objetivo */}
-        <div className="text-[11px] text-zinc-600 dark:text-zinc-400 bg-amber-500/5 dark:bg-amber-400/5 p-2.5 rounded-lg border border-amber-500/20 dark:border-amber-400/15 leading-snug">
-          <span className="font-semibold text-amber-700 dark:text-amber-300">
-            {guiaObjetivo[profile.objetivo].titulo}:
-          </span>{" "}
-          <span>{guiaObjetivo[profile.objetivo].desc}</span>
+        {/* Objetivo */}
+        <div className="space-y-1.5">
+          <label className="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium block">Objetivo Calórico</label>
+          <div className="flex flex-wrap sm:grid sm:grid-cols-5 gap-1 bg-zinc-100 dark:bg-zinc-900/90 p-1 rounded-lg border border-zinc-200 dark:border-zinc-800/60">
+            {objetivos.map((o) => (
+              <button
+                key={o.key}
+                type="button"
+                onClick={() => update("objetivo", o.key)}
+                className={`flex-1 basis-[calc(33.333%-4px)] sm:basis-auto py-1.5 px-1 rounded-md text-center transition-all duration-150 flex flex-col items-center leading-tight ${
+                  profile.objetivo === o.key
+                    ? "bg-white dark:bg-zinc-800 text-amber-600 dark:text-amber-300 font-semibold shadow-sm"
+                    : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+                }`}
+              >
+                <span className="text-[11px]">{o.short}</span>
+                <span className="text-[9px] font-mono opacity-75">{o.delta}</span>
+              </button>
+            ))}
+          </div>
+          <p className="text-[11px] text-zinc-500 dark:text-zinc-400 px-0.5 leading-snug">
+            <span className="font-medium text-amber-600 dark:text-amber-300">
+              {guiaObjetivo[profile.objetivo].titulo}:
+            </span>{" "}
+            {guiaObjetivo[profile.objetivo].desc}
+          </p>
         </div>
       </div>
 
@@ -444,7 +430,7 @@ export function CalculatorForm({ profile, onChange }: Props) {
         >
           <div className="flex items-center gap-1.5">
             <SlidersHorizontal className="w-3.5 h-3.5 text-zinc-400 group-hover:text-emerald-500 transition-colors" />
-            <span className="font-medium">Parámetros avanzados (cintura, % grasa y método)</span>
+            <span className="font-medium">Opciones avanzadas</span>
             {(profile.cintura_cm !== undefined || profile.porcentaje_grasa !== undefined || (profile.metodo_tmb_preferido && profile.metodo_tmb_preferido !== "auto")) && (
               <span className="ml-1 px-1.5 py-0.5 rounded-full text-[9px] bg-amber-500/10 text-amber-600 dark:text-amber-400 font-mono font-medium">
                 activo
@@ -487,7 +473,7 @@ export function CalculatorForm({ profile, onChange }: Props) {
                   <button
                     type="button"
                     onClick={() => update("cintura_cm", Math.max(50, (profile.cintura_cm || 80) - 1))}
-                    className="w-5 h-5 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors text-xs font-bold"
+                    className="w-9 h-9 sm:w-7 sm:h-7 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors text-sm sm:text-xs font-bold"
                   >
                     −
                   </button>
@@ -503,7 +489,7 @@ export function CalculatorForm({ profile, onChange }: Props) {
                   <button
                     type="button"
                     onClick={() => update("cintura_cm", Math.min(160, (profile.cintura_cm || 80) + 1))}
-                    className="w-5 h-5 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors text-xs font-bold"
+                    className="w-9 h-9 sm:w-7 sm:h-7 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors text-sm sm:text-xs font-bold"
                   >
                     +
                   </button>
@@ -539,7 +525,7 @@ export function CalculatorForm({ profile, onChange }: Props) {
                   <button
                     type="button"
                     onClick={() => update("porcentaje_grasa", Math.max(4, Number(((profile.porcentaje_grasa || 15) - 0.5).toFixed(1))))}
-                    className="w-5 h-5 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors text-xs font-bold"
+                    className="w-9 h-9 sm:w-7 sm:h-7 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors text-sm sm:text-xs font-bold"
                   >
                     −
                   </button>
@@ -556,7 +542,7 @@ export function CalculatorForm({ profile, onChange }: Props) {
                   <button
                     type="button"
                     onClick={() => update("porcentaje_grasa", Math.min(55, Number(((profile.porcentaje_grasa || 15) + 0.5).toFixed(1))))}
-                    className="w-5 h-5 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors text-xs font-bold"
+                    className="w-9 h-9 sm:w-7 sm:h-7 rounded flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors text-sm sm:text-xs font-bold"
                   >
                     +
                   </button>
