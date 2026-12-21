@@ -21,24 +21,9 @@
 body {
   background-color: var(--bg-main);
   color: var(--text-primary);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
-}
-
-/* Ocultar barra de desplazamiento solo en el documento raíz, preservando scrollbars en modales/contenedores */
-html,
-body {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE y Edge Legacy */
-}
-
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Edge Chromium */
-  width: 0px;
-  height: 0px;
-  background: transparent;
 }
 
 /* Transición orquestada suave y uniforme al alternar modo claro / oscuro */
@@ -53,6 +38,120 @@ html.theme-transitioning *::after {
               stroke 280ms cubic-bezier(0.4, 0, 0.2, 1),
               box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1) !important;
   transition-delay: 0ms !important;
+}
+
+/* Animaciones suaves y orgánicas (premium, sin rebotes bruscos) */
+@keyframes soft-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-in-soft {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-in-soft {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-soft-enter {
+  animation: soft-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-soft-reveal {
+  animation: soft-reveal 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in-soft 200ms ease-out both;
+}
+
+.animate-modal-in {
+  animation: modal-in-soft 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-enter,
+  .animate-soft-reveal,
+  .animate-fade-in,
+  .animate-modal-in {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Textura táctil de grano fino mate (estilo papel / aluminio anodizado) */
+.bg-grain-subtle {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Luz cenital neutra para romper el fondo plano sin teñirlo */
+.bg-zenith-glow {
+  background-image:
+    radial-gradient(62% 42% at 50% -6%, rgba(9, 9, 11, 0.045) 0%, rgba(9, 9, 11, 0) 70%),
+    radial-gradient(36% 24% at 50% 0%, rgba(0, 108, 73, 0.04) 0%, rgba(0, 108, 73, 0) 75%);
+}
+
+.dark .bg-zenith-glow {
+  background-image:
+    radial-gradient(64% 44% at 50% -8%, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(34% 22% at 50% -2%, rgba(78, 222, 163, 0.04) 0%, rgba(78, 222, 163, 0) 75%);
+}
+
+/* Atmósfera diagonal propia de la calculadora (distinta a la landing) */
+.bg-calculator-atmosphere {
+  background-image:
+    radial-gradient(55% 45% at 14% 16%, rgba(9, 9, 11, 0.04) 0%, rgba(9, 9, 11, 0) 70%),
+    radial-gradient(52% 48% at 88% 82%, rgba(0, 108, 73, 0.045) 0%, rgba(0, 108, 73, 0) 72%);
+}
+
+.dark .bg-calculator-atmosphere {
+  background-image:
+    radial-gradient(52% 44% at 14% 16%, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(52% 48% at 88% 82%, rgba(78, 222, 163, 0.05) 0%, rgba(78, 222, 163, 0) 72%);
+}
+
+.bg-calculator-atmosphere-active {
+  background-image:
+    radial-gradient(58% 48% at 50% 42%, rgba(0, 108, 73, 0.06) 0%, rgba(0, 108, 73, 0) 70%),
+    radial-gradient(48% 40% at 86% 18%, rgba(9, 9, 11, 0.035) 0%, rgba(9, 9, 11, 0) 70%);
+}
+
+.dark .bg-calculator-atmosphere-active {
+  background-image:
+    radial-gradient(58% 48% at 50% 42%, rgba(78, 222, 163, 0.065) 0%, rgba(78, 222, 163, 0) 70%),
+    radial-gradient(48% 40% at 86% 18%, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0) 70%);
 }
 
 /* Tabular numbers for clean numeric layout */
@@ -172,7 +271,8 @@ input[type="range"]::-moz-range-thumb:hover {
   header,
   footer,
   button,
-  .no-print {
+  .no-print,
+  .bg-grain-subtle {
     display: none !important;
   }
 

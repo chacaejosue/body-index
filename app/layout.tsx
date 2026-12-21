@@ -162,6 +162,12 @@ export default function RootLayout({
   return (
     <html lang="es" suppressHydrationWarning className="dark">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@500&display=swap"
+          rel="stylesheet"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -189,7 +195,7 @@ export default function RootLayout({
           </>
         )}
       </head>
-      <body className="antialiased selection:bg-amber-500/20 selection:text-amber-500">
+      <body className="font-sans antialiased selection:bg-emerald-500/20 selection:text-emerald-500">
         {children}
       </body>
     </html>
