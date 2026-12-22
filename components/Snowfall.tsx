@@ -1,0 +1,57 @@
+"use client";
+
+import React from "react";
+
+const FLAKES = [
+  { left: "3%", size: 4, duration: 13, delay: -2, opacity: 0.55, drift: 18 },
+  { left: "7%", size: 6, duration: 17, delay: -9, opacity: 0.45, drift: -22 },
+  { left: "11%", size: 3, duration: 11, delay: -4, opacity: 0.6, drift: 14 },
+  { left: "15%", size: 5, duration: 15, delay: -11, opacity: 0.4, drift: -16 },
+  { left: "19%", size: 4, duration: 14, delay: -6, opacity: 0.55, drift: 20 },
+  { left: "23%", size: 7, duration: 19, delay: -13, opacity: 0.35, drift: -24 },
+  { left: "27%", size: 3, duration: 12, delay: -1, opacity: 0.6, drift: 12 },
+  { left: "31%", size: 5, duration: 16, delay: -8, opacity: 0.5, drift: -18 },
+  { left: "35%", size: 4, duration: 13.5, delay: -5, opacity: 0.55, drift: 16 },
+  { left: "39%", size: 6, duration: 18, delay: -14, opacity: 0.4, drift: -20 },
+  { left: "43%", size: 3, duration: 11.5, delay: -3, opacity: 0.65, drift: 14 },
+  { left: "47%", size: 5, duration: 15.5, delay: -10, opacity: 0.45, drift: -15 },
+  { left: "51%", size: 4, duration: 14.5, delay: -7, opacity: 0.55, drift: 22 },
+  { left: "55%", size: 6, duration: 17.5, delay: -12, opacity: 0.4, drift: -20 },
+  { left: "59%", size: 3, duration: 12.5, delay: -2, opacity: 0.6, drift: 15 },
+  { left: "63%", size: 5, duration: 16.5, delay: -9, opacity: 0.5, drift: -18 },
+  { left: "67%", size: 4, duration: 13, delay: -4, opacity: 0.55, drift: 19 },
+  { left: "71%", size: 7, duration: 19.5, delay: -15, opacity: 0.35, drift: -22 },
+  { left: "75%", size: 3, duration: 11.8, delay: -6, opacity: 0.6, drift: 12 },
+  { left: "79%", size: 5, duration: 15, delay: -11, opacity: 0.45, drift: -16 },
+  { left: "83%", size: 4, duration: 14, delay: -3, opacity: 0.55, drift: 17 },
+  { left: "87%", size: 6, duration: 18.5, delay: -13, opacity: 0.4, drift: -21 },
+  { left: "91%", size: 3, duration: 12.2, delay: -8, opacity: 0.6, drift: 14 },
+  { left: "95%", size: 5, duration: 16, delay: -5, opacity: 0.5, drift: -15 },
+] as const;
+
+export function Snowfall() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-30 overflow-hidden select-none no-print print:hidden"
+    >
+      {FLAKES.map((flake, index) => (
+        <span
+          key={index}
+          className="bodyindex-snowflake absolute -top-4 rounded-full bg-sky-600/65 dark:bg-white/80 shadow-[0_0_3px_rgba(2,132,199,0.22)] dark:shadow-[0_0_4px_rgba(255,255,255,0.3)]"
+          style={
+            {
+              left: flake.left,
+              width: `${flake.size}px`,
+              height: `${flake.size}px`,
+              opacity: Math.min(0.9, flake.opacity + 0.2),
+              animationDuration: `${flake.duration}s`,
+              animationDelay: `${flake.delay}s`,
+              "--snow-drift": `${flake.drift}px`,
+            } as React.CSSProperties
+          }
+        />
+      ))}
+    </div>
+  );
+}

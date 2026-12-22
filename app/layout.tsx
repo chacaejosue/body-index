@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { getSiteUrl } from "@/lib/site";
+import { Snowfall } from "@/components/Snowfall";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -196,6 +197,7 @@ export default function RootLayout({
         )}
       </head>
       <body className="font-sans antialiased selection:bg-emerald-500/20 selection:text-emerald-500">
+        <Snowfall />
         {children}
       </body>
     </html>

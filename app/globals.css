@@ -103,10 +103,34 @@ html.theme-transitioning *::after {
   .animate-soft-enter,
   .animate-soft-reveal,
   .animate-fade-in,
-  .animate-modal-in {
+  .animate-modal-in,
+  .bodyindex-snowflake {
     animation: none !important;
     transition: none !important;
   }
+
+  .bodyindex-snowflake {
+    display: none;
+  }
+}
+
+@keyframes bodyindex-snowfall {
+  0% {
+    transform: translate3d(0, -16px, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 16px), 52vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 105dvh, 0);
+  }
+}
+
+.bodyindex-snowflake {
+  will-change: transform;
+  animation-name: bodyindex-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
 }
 
 /* Textura táctil de grano fino mate (estilo papel / aluminio anodizado) */
